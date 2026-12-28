@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28 15:41",
+  "updatedAt": "2026-12-28 16:52",
   "courses": [
     {
       "id": "stats",
@@ -21,15 +21,15 @@
         {
           "id": "st-3",
           "title": "יחידה 3: מנבאים קטגוריאליים ומשתני דמה (Dummy Coding)",
-          "status": "in_progress",
-          "checkpoint": {
-            "next": "קידוד משתני דמה (k-1 וקבוצת ייחוס), פירוש a ו-b בדיכוטומי וב-3+ קבוצות, ודמה+כמותי."
-          }
+          "status": "done"
         },
         {
           "id": "st-4",
           "title": "יחידה 4: ANCOVA — ניתוח שונות עם משתנה מפוקח",
-          "status": "todo"
+          "status": "in_progress",
+          "checkpoint": {
+            "next": "ANCOVA: משתנה מפוקח וממוצעים מתוקנים, על קובץ התרגול של הקורס."
+          }
         },
         {
           "id": "st-5",
