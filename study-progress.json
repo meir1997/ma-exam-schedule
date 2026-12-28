@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28 16:52",
+  "updatedAt": "2026-12-28 19:27",
   "courses": [
     {
       "id": "stats",
@@ -26,15 +26,15 @@
         {
           "id": "st-4",
           "title": "יחידה 4: ANCOVA — ניתוח שונות עם משתנה מפוקח",
-          "status": "in_progress",
-          "checkpoint": {
-            "next": "ANCOVA: משתנה מפוקח וממוצעים מתוקנים, על קובץ התרגול של הקורס."
-          }
+          "status": "done"
         },
         {
           "id": "st-5",
           "title": "יחידה 5: מודלים של תיווך (Mediation — PROCESS Model 4)",
-          "status": "todo"
+          "status": "in_progress",
+          "checkpoint": {
+            "next": "תיווך: המתווך והנתיבים a, b, c', על קובץ התרגול של הקורס."
+          }
         },
         {
           "id": "st-6",
