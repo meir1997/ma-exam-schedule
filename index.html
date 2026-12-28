@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>לוח מבחנים והגשות — סמסטר א׳ תשפ״ז | פסיכולוגיה שיקומית</title>
+  <meta name="description" content="לוח מבחנים, סימולציות ועבודות סופיות — תואר שני בפסיכולוגיה שיקומית, סמסטר א׳ תשפ״ז, אוניברסיטת אריאל." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-soft: #f1f4f8;
+      --ink: #162231;
+      --muted: #5a6a7e;
+      --border: #dfe5ee;
+      --primary: #1d4ed8;
+      --primary-soft: #e8f0fe;
+      --moed-b: #6d28d9;
+      --moed-b-soft: #f3e8ff;
+      --paper: #0f766e;
+      --paper-soft: #e6f7f5;
+      --sim: #b45309;
+      --sim-soft: #fef3c7;
+      --pass: #475569;
+      --pass-soft: #eef2f6;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-ink: #92400e;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(22, 34, 49, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Heebo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #172a45 0%, #1e40af 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 26px 24px;
+      box-shadow: 0 10px 28px rgba(23, 42, 69, 0.16);
+      margin-bottom: 18px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-kicker {
+      font-size: 0.85rem;
+      opacity: 0.85;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.45rem, 3.2vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-sub {
+      margin: 8px 0 0;
+      font-size: 0.94rem;
+      opacity: 0.9;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .btn:active { transform: scale(0.98); }
+
+    /* Next up banner */
+    .next-banner {
+      margin-top: 18px;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .next-label {
+      font-size: 0.78rem;
+      opacity: 0.85;
+      font-weight: 600;
+    }
+
+    .next-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .next-countdown {
+      background: #fff;
+      color: #172a45;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Stats strip */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 12px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-num {
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .tabs {
+      display: inline-flex;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .filters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: var(--ink);
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      margin-right: 4px;
+    }
+
+    .toggle-label input {
+      accent-color: var(--moed-b);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    /* Timeline items */
+    .section-heading {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 22px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .event-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: auto 108px 1fr auto;
+      align-items: center;
+      gap: 14px;
+      transition: opacity 0.18s ease, transform 0.12s ease;
+    }
+
+    .event-card.type-moed-b { border-right-color: var(--moed-b); }
+    .event-card.type-paper { border-right-color: var(--paper); }
+    .event-card.type-sim { border-right-color: var(--sim); }
+    .event-card.type-session { border-right-color: #64748b; }
+
+    .event-card.done {
+      opacity: 0.56;
+      background: #fafbfc;
+    }
+
+    .event-card.done .event-course {
+      text-decoration: line-through;
+    }
+
+    .event-check {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--paper);
+      cursor: pointer;
+    }
+
+    .event-date-box {
+      text-align: center;
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 8px 6px;
+    }
+
+    .event-date {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .event-day {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .event-main { min-width: 0; }
+
+    .event-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .badge-moed-a { background: var(--primary-soft); color: var(--primary); }
+    .badge-moed-b { background: var(--moed-b-soft); color: var(--moed-b); }
+    .badge-paper { background: var(--paper-soft); color: var(--paper); }
+    .badge-sim { background: var(--sim-soft); color: var(--sim); }
+    .badge-pass { background: var(--pass-soft); color: var(--pass); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid #fcd34d; }
+    .badge-gap { background: #eef2ff; color: #3730a3; }
+
+    .event-course {
+      font-size: 1.03rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .event-task {
+      font-size: 0.9rem;
+      color: #2c3e50;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .event-meta {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .event-side {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .days-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .days-pill.soon { background: #fee2e2; color: #991b1b; }
+    .days-pill.past { background: #e2e8f0; color: #64748b; }
+
+    .ics-mini {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .ics-mini:hover { color: var(--primary); border-color: var(--primary); }
+
+    /* Courses view */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 14px;
+    }
+
+    .course-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .course-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .course-name {
+      font-size: 1.03rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .course-code {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .course-eval {
+      font-size: 0.87rem;
+      color: #2c3e50;
+      background: var(--surface-soft);
+      padding: 9px 11px;
+      border-radius: 10px;
+    }
+
+    .course-dates {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.85rem;
+    }
+
+    .date-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .date-row:first-child { border-top: none; padding-top: 0; }
+
+    .date-row-label {
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .date-row-val {
+      text-align: left;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Notes box */
+    .notes-box {
+      margin-top: 24px;
+      background: var(--warn-bg);
+      border: 1px solid #fde68a;
+      border-right: 4px solid var(--warn-border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      color: var(--warn-ink);
+      font-size: 0.89rem;
+    }
+
+    .notes-box h3 {
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    .notes-box ul {
+      margin: 0;
+      padding-right: 18px;
+    }
+
+    .notes-box li { margin-bottom: 5px; }
+
+    footer {
+      margin-top: 26px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 700px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .event-card {
+        grid-template-columns: auto 1fr;
+        gap: 10px;
+      }
+      .event-date-box {
+        grid-column: 1 / -1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 6px 12px;
+      }
+      .event-side {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px dashed var(--border);
+        padding-top: 8px;
+      }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .hero { background: #172a45 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .hero-actions, .controls, .ics-mini, .event-check { display: none !important; }
+      .event-card, .course-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="hero-kicker">אוניברסיטת אריאל · תואר שני בפסיכולוגיה שיקומית · סמסטר א׳ תשפ״ז</div>
+          <h1>לוח מבחנים, סימולציות והגשות סופיות</h1>
+          <p class="hero-sub">מיפוי מלא של כל 10 הקורסים בסמסטר (כולל קורסים עם עבודה סופית או הערכה חלופית)</p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn" id="exportAllIcsBtn" type="button">📅 הורד מועדי א׳ ליומן (.ics)</button>
+          <button class="btn" onclick="window.print()" type="button">🖨️ הדפסה / PDF</button>
+        </div>
+      </div>
+
+      <div class="next-banner" id="nextBanner">
+        <div>
+          <div class="next-label">המועד הקרוב הבא</div>
+          <div class="next-title" id="nextTitle">טוען...</div>
+        </div>
+        <div class="next-countdown" id="nextCountdown"></div>
+      </div>
+    </header>
+
+    <section class="stats" aria-label="סיכום קורסים">
+      <div class="stat-card">
+        <div class="stat-num" style="color: var(--primary);">5</div>
+        <div class="stat-label">קורסים עם מבחן</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color: var(--paper);">3</div>
+        <div class="stat-label">קורסים עם עבודה סופית</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color: var(--sim);">1</div>
+        <div class="stat-label">סימולציית מבחן בכיתה</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color: var(--pass);">1</div>
+        <div class="stat-label">עובר/נכשל (ללא מבחן)</div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-view="timeline" role="tab" aria-selected="true">ציר זמן כרונולוגי</button>
+        <button class="tab-btn" data-view="courses" role="tab" aria-selected="false">לפי קורס (כל 10 הקורסים)</button>
+      </div>
+
+      <div class="filters" id="timelineFilters">
+        <button class="chip active" data-filter="all" type="button">הכול</button>
+        <button class="chip" data-filter="exams" type="button">מבחנים בלבד</button>
+        <button class="chip" data-filter="papers" type="button">עבודות וסימולציות</button>
+        <label class="toggle-label">
+          <input type="checkbox" id="showMoedB" checked />
+          הצג מועדי ב׳
+        </label>
+      </div>
+    </section>
+
+    <main>
+      <div id="timelineView">
+        <div class="timeline-list" id="timelineList"></div>
+      </div>
+
+      <div id="coursesView" class="hidden">
+        <h2 class="section-heading">א׳. קורסים עם בחינה בתקופת המבחנים (5 קורסים)</h2>
+        <div class="courses-grid" id="examCoursesGrid"></div>
+
+        <h2 class="section-heading">ב׳. קורסים ללא מבחן כתוב — עבודה סופית / סימולציה / עובר-נכשל (5 קורסים)</h2>
+        <div class="courses-grid" id="nonExamCoursesGrid"></div>
+      </div>
+
+      <aside class="notes-box">
+        <h3>דגשים ונקודות לאימות</h3>
+        <ul>
+          <li><strong>פסיכופתולוגיה א׳:</strong> מועדי הבחינה עודכנו בפורטל ל־<strong>31.01.2027</strong> (מועד א׳, במקום 20.01) ול־<strong>22.02.2027</strong> (מועד ב׳, במקום 14.02).</li>
+          <li><strong>הראיון הקליני (ד״ר עינת בהגלי):</strong> תאריכי ההגשה במודל (06.01 לתמלול, 28.02 לעבודה המסכמת) רשומים עם שנת 2026 — מומלץ לוודא סופית מול המרצה מתי נפתחת תיבת ההגשה באתר התרגול.</li>
+          <li><strong>סמינריון מחקרי תיאורטי (ד״ר יונתן דוד):</strong> בסילבוס מצוין "יום ראשון של סמסטר ב׳" — יש לוודא אם הכוונה לפתיחת הסמסטר (יום ב׳, 01.03.2027) או ליום א׳ הראשון של סמסטר ב׳ (07.03.2027).</li>
+          <li><strong>מועדי ב׳:</strong> ההשתתפות במועד ב׳ דורשת רישום יזום בפורטל הסטודנטים; החדרים (ושעת מועד ב׳ במבוא לפסיכולוגיה שיקומית) מתעדכנים בפורטל בסמוך למועד.</li>
+        </ul>
+      </aside>
+    </main>
+
+    <footer>
+      נתוני הבחינות אומתו מול פורטל הסטודנטים של אוניברסיטת אריאל ב־23.12.2026 והסילבוסים של סמסטר א׳ תשפ״ז · שינויים עתידיים בפורטל אינם מסתנכרנים אוטומטית.
+    </footer>
+  </div>
+
+  <script>
+    const EVENTS = [
+      {
+        id: 'wais-scores',
+        date: '2026-12-29',
+        day: 'יום ג׳',
+        time: 'עד הערב',
+        course: 'אבחון אינטליגנציה (פרקטיקום)',
+        task: 'הגשת דף ציונים (ווכסלר)',
+        type: 'paper',
+        badge: 'הגשה · פרקטיקום',
+        details: 'לפני תרגול 30.12 · חלק מ־30% בפרקטיקום',
+        lecturer: 'גב׳ שרה שויצקי'
+      },
+      {
+        id: 'seminar-pres-2',
+        date: '2027-01-03',
+        day: 'יום א׳',
+        time: '15:00–17:00',
+        course: 'סמינריון מחקרי תיאורטי',
+        task: 'מצגת שנייה בכיתה (5%)',
+        type: 'sim',
+        badge: 'הצגה בכיתה',
+        details: 'חדר 60.2.4 · הצגת התקדמות העבודה',
+        lecturer: 'ד״ר יונתן דוד'
+      },
+      {
+        id: 'ethics-sim',
+        date: '2027-01-05',
+        day: 'יום ג׳',
+        time: '09:00–11:00',
+        course: 'אתיקה',
+        task: 'סימולציית מבחן במפגש האחרון (100%)',
+        type: 'sim',
+        badge: 'סימולציית מבחן · 100%',
+        details: 'חדר 60.0.16 · אין בחינה נוספת בתקופת המבחנים',
+        lecturer: 'ד״ר אילה בלוך',
+        icsStart: '20270105T090000',
+        icsEnd: '20270105T110000',
+        location: 'אוניברסיטת אריאל, חדר 60.0.16'
+      },
+      {
+        id: 'interview-transcript',
+        date: '2027-01-06',
+        day: 'יום ד׳',
+        time: 'בשיעור האחרון',
+        course: 'הראיון הקליני: מיומנויות והתערבויות',
+        task: 'הגשת תמלול הריאיון (PDF)',
+        type: 'paper',
+        badge: 'הגשה · תמלול',
+        verify: 'לאשר תאריך מול המרצה',
+        details: 'הגשה באתר התרגול (במודל רשומה שנת 26)',
+        lecturer: 'ד״ר עינת בהגלי'
+      },
+      {
+        id: 'interview-makeup',
+        date: '2027-01-10',
+        day: 'יום א׳',
+        time: '17:00–19:00',
+        course: 'הראיון הקליני: פרקטיקה יישומית',
+        task: 'מפגש השלמה',
+        type: 'session',
+        badge: 'מפגש השלמה',
+        details: 'קורס 3690411-01',
+        lecturer: 'ד״ר רועי אלוני'
+      },
+      {
+        id: 'stats-a',
+        date: '2027-01-13',
+        day: 'יום ד׳',
+        time: '09:00–11:00',
+        course: 'סטטיסטיקה למתקדמים א׳',
+        task: 'מבחן מועד א׳ (100%)',
+        type: 'moed-a',
+        badge: 'מועד א׳ · ממוחשבת',
+        details: 'מורשת 58, חדר 58-1.23 · קורס 3685511-01',
+        lecturer: 'ד״ר מורן מזרחי',
+        icsStart: '20270113T090000',
+        icsEnd: '20270113T110000',
+        location: 'אוניברסיטת אריאל, מורשת 58, חדר 58-1.23'
+      },
+      {
+        id: 'cbt-a',
+        date: '2027-01-19',
+        day: 'יום ג׳',
+        time: '09:00–10:30',
+        course: 'פסיכותרפיה: טיפול קוגניטיבי התנהגותי (CBT)',
+        task: 'מבחן מועד א׳ (80%)',
+        type: 'moed-a',
+        badge: 'מועד א׳',
+        gapNote: '6 ימים אחרי סטטיסטיקה',
+        details: 'בניין 52, חדר 52.0.12 · קורס 3696310-02 · ציון מעבר 65',
+        lecturer: 'ד״ר יעל אנקרי',
+        icsStart: '20270119T090000',
+        icsEnd: '20270119T103000',
+        location: 'אוניברסיטת אריאל, בניין 52, חדר 52.0.12'
+      },
+      {
+        id: 'psychopath-a',
+        date: '2027-01-31',
+        day: 'יום א׳',
+        time: '09:00–10:30',
+        course: 'פסיכופתולוגיה בקרב אוכלוסיות שיקום א׳',
+        task: 'מבחן מועד א׳ (100%)',
+        type: 'moed-a',
+        badge: 'מועד א׳ · ממוחשבת',
+        gapNote: '12 ימים אחרי CBT',
+        details: 'מורשת 58, חדר 58-1.25 · הוזז מ־20.01 · ציון מעבר 65',
+        lecturer: 'ד״ר עינת בהגלי',
+        icsStart: '20270131T090000',
+        icsEnd: '20270131T103000',
+        location: 'אוניברסיטת אריאל, מורשת 58, חדר 58-1.25'
+      },
+      {
+        id: 'rehab-a',
+        date: '2027-02-03',
+        day: 'יום ד׳',
+        time: '17:30–19:00',
+        course: 'מבוא לפסיכולוגיה שיקומית',
+        task: 'מבחן מועד א׳ (95%, אמריקאי)',
+        type: 'moed-a',
+        badge: 'מועד א׳ · ממוחשבת',
+        gapNote: '3 ימים אחרי פסיכופתולוגיה',
+        details: 'מורשת 58, חדר 58.0.8 · קורס 3692110-01 · ציון מעבר 65',
+        lecturer: 'פרופ׳ יורם בראב',
+        icsStart: '20270203T173000',
+        icsEnd: '20270203T190000',
+        location: 'אוניברסיטת אריאל, מורשת 58, חדר 58.0.8'
+      },
+      {
+        id: 'neuro-a',
+        date: '2027-02-07',
+        day: 'יום א׳',
+        time: '17:30–19:00',
+        course: 'מבוא לנוירופסיכולוגיה א׳',
+        task: 'מבחן מועד א׳ (95%, אמריקאי סגור)',
+        type: 'moed-a',
+        badge: 'מועד א׳ · ממוחשבת',
+        gapNote: '4 ימים אחרי שיקומית',
+        details: 'מורשת 58, חדר 58.0.6 · קורס 3697910-01 · ציון מעבר 65',
+        lecturer: 'פרופ׳ יורם בראב',
+        icsStart: '20270207T173000',
+        icsEnd: '20270207T190000',
+        location: 'אוניברסיטת אריאל, מורשת 58, חדר 58.0.6'
+      },
+      {
+        id: 'stats-b',
+        date: '2027-02-10',
+        day: 'יום ד׳',
+        time: '09:00–11:00',
+        course: 'סטטיסטיקה למתקדמים א׳',
+        task: 'מבחן מועד ב׳',
+        type: 'moed-b',
+        badge: 'מועד ב׳ · ממוחשבת',
+        details: 'חדר טרם פורסם · מחייב רישום בפורטל',
+        lecturer: 'ד״ר מורן מזרחי',
+        icsStart: '20270210T090000',
+        icsEnd: '20270210T110000',
+        location: 'אוניברסיטת אריאל'
+      },
+      {
+        id: 'intel-report-2',
+        date: '2027-02-12',
+        day: 'יום ו׳',
+        time: 'הגשה',
+        course: 'אבחון פסיכולוגי-שיקומי: מבוא להערכת אינטליגנציה',
+        task: 'הגשת דוח שני מסכם (90% מהרצאה)',
+        type: 'paper',
+        badge: 'עבודה סופית · 90%',
+        details: 'כולל ממצאי ווכסלר · אין מבחן בקורס',
+        lecturer: 'ד״ר ברוך פרלמן'
+      },
+      {
+        id: 'cbt-b',
+        date: '2027-02-16',
+        day: 'יום ג׳',
+        time: '09:00–10:30',
+        course: 'פסיכותרפיה: טיפול קוגניטיבי התנהגותי (CBT)',
+        task: 'מבחן מועד ב׳',
+        type: 'moed-b',
+        badge: 'מועד ב׳',
+        details: 'חדר טרם פורסם · מחייב רישום בפורטל',
+        lecturer: 'ד״ר יעל אנקרי',
+        icsStart: '20270216T090000',
+        icsEnd: '20270216T103000',
+        location: 'אוניברסיטת אריאל'
+      },
+      {
+        id: 'psychopath-b',
+        date: '2027-02-22',
+        day: 'יום ב׳',
+        time: '17:30–19:00',
+        course: 'פסיכופתולוגיה בקרב אוכלוסיות שיקום א׳',
+        task: 'מבחן מועד ב׳',
+        type: 'moed-b',
+        badge: 'מועד ב׳ · ממוחשבת',
+        details: 'הוזז מ־14.02 · חדר טרם פורסם · מחייב רישום בפורטל',
+        lecturer: 'ד״ר עינת בהגלי',
+        icsStart: '20270222T173000',
+        icsEnd: '20270222T190000',
+        location: 'אוניברסיטת אריאל'
+      },
+      {
+        id: 'rehab-b',
+        date: '2027-02-23',
+        day: 'יום ג׳',
+        time: 'שעה טרם פורסמה',
+        course: 'מבוא לפסיכולוגיה שיקומית',
+        task: 'מבחן מועד ב׳',
+        type: 'moed-b',
+        badge: 'מועד ב׳',
+        verify: 'שעה וחדר טרם פורסמו',
+        details: 'מחייב רישום בפורטל',
+        lecturer: 'פרופ׳ יורם בראב'
+      },
+      {
+        id: 'neuro-b',
+        date: '2027-02-24',
+        day: 'יום ד׳',
+        time: '17:30–19:00',
+        course: 'מבוא לנוירופסיכולוגיה א׳',
+        task: 'מבחן מועד ב׳',
+        type: 'moed-b',
+        badge: 'מועד ב׳ · ממוחשבת',
+        details: 'חדר טרם פורסם · מחייב רישום בפורטל',
+        lecturer: 'פרופ׳ יורם בראב',
+        icsStart: '20270224T173000',
+        icsEnd: '20270224T190000',
+        location: 'אוניברסיטת אריאל'
+      },
+      {
+        id: 'interview-final',
+        date: '2027-02-28',
+        day: 'יום א׳',
+        time: 'הגשה',
+        course: 'הראיון הקליני: מיומנויות והתערבויות',
+        task: 'הגשת עבודה מסכמת (ניתוח ריאיון CDI)',
+        type: 'paper',
+        badge: 'עבודה סופית',
+        verify: 'לאשר תאריך מול המרצה',
+        details: 'קובץ Word עד 4.5 עמ׳ · אין מבחן בקורס',
+        lecturer: 'ד״ר עינת בהגלי'
+      },
+      {
+        id: 'seminar-final',
+        date: '2027-03-01',
+        day: 'תחילת סמסטר ב׳',
+        time: '01.03 או 07.03',
+        course: 'סמינריון מחקרי תיאורטי',
+        task: 'הגשת עבודת סמינריון סופית (85%)',
+        type: 'paper',
+        badge: 'עבודה סופית · 85%',
+        verify: 'לוודא אם 01.03 או 07.03',
+        details: 'הצעת מחקר תיאורטית (עד 6 עמ׳ / 3,500 מילים) + הצהרת AI',
+        lecturer: 'ד״ר יונתן דוד'
+      }
+    ];
+
+    const COURSES = [
+      {
+        category: 'exam',
+        name: 'סטטיסטיקה למתקדמים א׳ (+ תרגיל)',
+        code: '3685511 / 3685522 · ד״ר מורן מזרחי ומר אוהד לוי',
+        badge: 'מבחן',
+        badgeClass: 'badge-moed-a',
+        evalText: 'בחינה מסכמת 100% (ממוחשבת).',
+        rows: [
+          ['מועד א׳', 'ד׳ 13.01.2027 · 09:00–11:00 · חדר 58-1.23'],
+          ['מועד ב׳', 'ד׳ 10.02.2027 · 09:00–11:00 (חדר טרם פורסם)']
+        ]
+      },
+      {
+        category: 'exam',
+        name: 'פסיכותרפיה: טיפול קוגניטיבי התנהגותי (CBT)',
+        code: '3696310 · ד״ר יעל אנקרי',
+        badge: 'מבחן',
+        badgeClass: 'badge-moed-a',
+        evalText: 'מבחן מסכם 80% + בחנים 10% + קריאה והשתתפות 10% (עובר: 65).',
+        rows: [
+          ['מועד א׳', 'ג׳ 19.01.2027 · 09:00–10:30 · חדר 52.0.12'],
+          ['מועד ב׳', 'ג׳ 16.02.2027 · 09:00–10:30 (חדר טרם פורסם)']
+        ]
+      },
+      {
+        category: 'exam',
+        name: 'פסיכופתולוגיה בקרב אוכלוסיות שיקום א׳',
+        code: '3694910 · ד״ר עינת בהגלי',
+        badge: 'מבחן',
+        badgeClass: 'badge-moed-a',
+        evalText: 'מבחן 100% (ממוחשבת, עובר: 65) + תנאי מקדים: סימולציית AI ו־Debrief.',
+        rows: [
+          ['מועד א׳', 'א׳ 31.01.2027 · 09:00–10:30 · חדר 58-1.25 (הוזז מ־20.01)'],
+          ['מועד ב׳', 'ב׳ 22.02.2027 · 17:30–19:00 (הוזז מ־14.02)']
+        ]
+      },
+      {
+        category: 'exam',
+        name: 'מבוא לפסיכולוגיה שיקומית',
+        code: '3692110 · פרופ׳ יורם בראב',
+        badge: 'מבחן',
+        badgeClass: 'badge-moed-a',
+        evalText: 'מבחן אמריקאי 95% (ממוחשבת) + נוכחות 5% (עובר: 65).',
+        rows: [
+          ['מועד א׳', 'ד׳ 03.02.2027 · 17:30–19:00 · חדר 58.0.8'],
+          ['מועד ב׳', 'ג׳ 23.02.2027 · שעה וחדר טרם פורסמו']
+        ]
+      },
+      {
+        category: 'exam',
+        name: 'מבוא לנוירופסיכולוגיה א׳',
+        code: '3697910 · פרופ׳ יורם בראב',
+        badge: 'מבחן',
+        badgeClass: 'badge-moed-a',
+        evalText: 'מבחן אמריקאי ללא חומר פתוח 95% (ממוחשבת) + נוכחות 5% (עובר: 65).',
+        rows: [
+          ['מועד א׳', 'א׳ 07.02.2027 · 17:30–19:00 · חדר 58.0.6'],
+          ['מועד ב׳', 'ד׳ 24.02.2027 · 17:30–19:00 (חדר טרם פורסם)']
+        ]
+      },
+      {
+        category: 'other',
+        name: 'אתיקה',
+        code: '3687810 · ד״ר אילה בלוך',
+        badge: 'סימולציית מבחן',
+        badgeClass: 'badge-sim',
+        evalText: 'סימולציית מבחן בשיעור האחרון — 100% מהציון. אין בחינה כתובה בתקופת המבחנים.',
+        rows: [
+          ['מועד הסימולציה', 'ג׳ 05.01.2027 · 09:00–11:00 · חדר 60.0.16']
+        ]
+      },
+      {
+        category: 'other',
+        name: 'אבחון פסיכולוגי-שיקומי: מבוא להערכת אינטליגנציה (+ פרקטיקום)',
+        code: '3683811 / 3683821 · ד״ר ברוך פרלמן וגב׳ שרה שויצקי',
+        badge: 'עבודה סופית (דוח)',
+        badgeClass: 'badge-paper',
+        evalText: 'אין מבחן. הרצאה: דוח מסכם שני 90% + נוכחות 10%. פרקטיקום: דוח ראשון 70% + קריאות והשתתפות 30% (עובר: 65).',
+        rows: [
+          ['דף ציונים (פרקטיקום)', 'ג׳ 29.12.2026 (עד הערב)'],
+          ['דוח מסכם שני', 'ו׳ 12.02.2027']
+        ]
+      },
+      {
+        category: 'other',
+        name: 'הראיון הקליני: מיומנויות והתערבויות + פרקטיקה יישומית',
+        code: '3683311 / 3690411 · ד״ר עינת בהגלי וד״ר רועי אלוני',
+        badge: 'עבודה סופית',
+        badgeClass: 'badge-paper',
+        evalText: 'אין מבחן. שיעור: עבודת ניתוח ריאיון CDI (עד 4.5 עמ׳) + תמלול. פרקטיקה: סימולציה + חיבור רטרוספקטיבי + השתתפות.',
+        rows: [
+          ['תמלול הריאיון', 'ד׳ 06.01.2027 (לאשר מול המרצה)'],
+          ['מפגש השלמה (פרקטיקה)', 'א׳ 10.01.2027 · 17:00–19:00'],
+          ['עבודה מסכמת', 'א׳ 28.02.2027 (לאשר מול המרצה)']
+        ]
+      },
+      {
+        category: 'other',
+        name: 'סמינריון מחקרי תיאורטי',
+        code: '3685711 · ד״ר יונתן דוד',
+        badge: 'עבודת סמינריון',
+        badgeClass: 'badge-paper',
+        evalText: 'אין מבחן. עבודת סמינריון 85% + שתי מצגות (10%) + השתתפות 5% (עובר: 65).',
+        rows: [
+          ['מצגת שנייה', 'א׳ 03.01.2027 · 15:00–17:00 · חדר 60.2.4'],
+          ['עבודה סופית', 'תחילת סמסטר ב׳ — 01.03 או 07.03.2027 (לוודא)']
+        ]
+      },
+      {
+        category: 'other',
+        name: 'פרו-פרקטיקום מגמה שיקומית',
+        code: '3692810 · ד״ר אילה בלוך',
+        badge: 'עובר / נכשל',
+        badgeClass: 'badge-pass',
+        evalText: 'אין מבחן ואין עבודה מסכמת. ציון עובר/נכשל לפי נוכחות, השתתפות בסימולציות וביקורי חובה במוסדות.',
+        rows: [
+          ['סיום הקורס', 'ג׳ 05.01.2027 (סיום הסמסטר)']
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'ma-rehab-exam-schedule-done-v1';
+    let doneMap = {};
+    try { doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch {}
+
+    function saveDone() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap)); } catch {}
+    }
+
+    function formatDisplayDate(iso) {
+      const [y, m, d] = iso.split('-');
+      return `${d}.${m}.${y}`;
+    }
+
+    function daysUntil(iso) {
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const [y, m, d] = iso.split('-').map(Number);
+      const target = new Date(y, m - 1, d);
+      return Math.round((target - today) / 86400000);
+    }
+
+    function formatCountdown(days) {
+      if (days < 0) return `עבר לפני ${Math.abs(days)} ימים`;
+      if (days === 0) return 'היום!';
+      if (days === 1) return 'מחר';
+      return `בעוד ${days} ימים`;
+    }
+
+    function downloadIcs(eventsList, filename) {
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//MA Rehab Exam Schedule//HE',
+        'CALSCALE:GREGORIAN'
+      ];
+      eventsList.forEach(ev => {
+        lines.push('BEGIN:VEVENT');
+        lines.push(`UID:${ev.id}@ma-exam-schedule`);
+        if (ev.icsStart && ev.icsEnd) {
+          lines.push(`DTSTART;TZID=Asia/Jerusalem:${ev.icsStart}`);
+          lines.push(`DTEND;TZID=Asia/Jerusalem:${ev.icsEnd}`);
+        } else {
+          const d = ev.date.replace(/-/g, '');
+          lines.push(`DTSTART;VALUE=DATE:${d}`);
+        }
+        lines.push(`SUMMARY:${ev.course} — ${ev.task}`);
+        lines.push(`DESCRIPTION:${ev.details} (${ev.lecturer})`);
+        if (ev.location) lines.push(`LOCATION:${ev.location}`);
+        lines.push('END:VEVENT');
+      });
+      lines.push('END:VCALENDAR');
+      const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    let currentFilter = 'all';
+    let showMoedB = true;
+
+    function badgeClassFor(type) {
+      if (type === 'moed-a') return 'badge-moed-a';
+      if (type === 'moed-b') return 'badge-moed-b';
+      if (type === 'paper') return 'badge-paper';
+      if (type === 'sim') return 'badge-sim';
+      return 'badge-pass';
+    }
+
+    function renderNextBanner() {
+      const upcoming = EVENTS.filter(e => e.type !== 'moed-b' && !doneMap[e.id] && daysUntil(e.date) >= 0);
+      const next = upcoming[0];
+      const titleEl = document.getElementById('nextTitle');
+      const countEl = document.getElementById('nextCountdown');
+      if (!next) {
+        titleEl.textContent = 'כל המועדים הושלמו — בהצלחה בסמסטר ב׳!';
+        countEl.textContent = '✓ סיום';
+        return;
+      }
+      const d = daysUntil(next.date);
+      titleEl.textContent = `${next.course} · ${next.task} (${next.day}, ${formatDisplayDate(next.date)})`;
+      countEl.textContent = formatCountdown(d);
+    }
+
+    function renderTimeline() {
+      const list = document.getElementById('timelineList');
+      list.innerHTML = '';
+
+      const filtered = EVENTS.filter(ev => {
+        if (!showMoedB && ev.type === 'moed-b') return false;
+        if (currentFilter === 'exams') return ev.type === 'moed-a' || ev.type === 'moed-b';
+        if (currentFilter === 'papers') return ev.type === 'paper' || ev.type === 'sim' || ev.type === 'session';
+        return true;
+      });
+
+      filtered.forEach(ev => {
+        const days = daysUntil(ev.date);
+        const isDone = Boolean(doneMap[ev.id]);
+        const card = document.createElement('article');
+        card.className = `event-card type-${ev.type}${isDone ? ' done' : ''}`;
+
+        const pillClass = days < 0 ? 'days-pill past' : (days <= 7 ? 'days-pill soon' : 'days-pill');
+        const badges = [
+          `<span class="badge ${badgeClassFor(ev.type)}">${ev.badge}</span>`,
+          ev.gapNote ? `<span class="badge badge-gap">${ev.gapNote}</span>` : '',
+          ev.verify ? `<span class="badge badge-warn">⚠️ ${ev.verify}</span>` : ''
+        ].filter(Boolean).join('');
+
+        card.innerHTML = `
+          <input class="event-check" type="checkbox" ${isDone ? 'checked' : ''} aria-label="סמן כהושלם: ${ev.course}" />
+          <div class="event-date-box">
+            <div class="event-date">${formatDisplayDate(ev.date)}</div>
+            <div class="event-day">${ev.day} · ${ev.time}</div>
+          </div>
+          <div class="event-main">
+            <div class="event-badges">${badges}</div>
+            <div class="event-course">${ev.course}</div>
+            <div class="event-task">${ev.task}</div>
+            <div class="event-meta">
+              <span>${ev.details}</span>
+              <span>• ${ev.lecturer}</span>
+            </div>
+          </div>
+          <div class="event-side">
+            <span class="${pillClass}">${formatCountdown(days)}</span>
+            <button class="ics-mini" type="button">+ ליומן</button>
+          </div>
+        `;
+
+        card.querySelector('.event-check').addEventListener('change', (e) => {
+          doneMap[ev.id] = e.target.checked;
+          saveDone();
+          renderTimeline();
+          renderNextBanner();
+        });
+
+        card.querySelector('.ics-mini').addEventListener('click', () => {
+          downloadIcs([ev], `${ev.id}.ics`);
+        });
+
+        list.appendChild(card);
+      });
+    }
+
+    function renderCourses() {
+      const examGrid = document.getElementById('examCoursesGrid');
+      const nonExamGrid = document.getElementById('nonExamCoursesGrid');
+      examGrid.innerHTML = '';
+      nonExamGrid.innerHTML = '';
+
+      COURSES.forEach(c => {
+        const card = document.createElement('article');
+        card.className = 'course-card';
+        const rowsHtml = c.rows.map(([label, val]) => `
+          <div class="date-row">
+            <span class="date-row-label">${label}</span>
+            <span class="date-row-val">${val}</span>
+          </div>
+        `).join('');
+
+        card.innerHTML = `
+          <div class="course-head">
+            <div>
+              <h3 class="course-name">${c.name}</h3>
+              <div class="course-code">${c.code}</div>
+            </div>
+            <span class="badge ${c.badgeClass}">${c.badge}</span>
+          </div>
+          <div class="course-eval">${c.evalText}</div>
+          <div class="course-dates">${rowsHtml}</div>
+        `;
+
+        (c.category === 'exam' ? examGrid : nonExamGrid).appendChild(card);
+      });
+    }
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        const view = btn.dataset.view;
+        document.getElementById('timelineView').classList.toggle('hidden', view !== 'timeline');
+        document.getElementById('coursesView').classList.toggle('hidden', view !== 'courses');
+        document.getElementById('timelineFilters').classList.toggle('hidden', view !== 'timeline');
+      });
+    });
+
+    // Filters
+    document.querySelectorAll('.chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        currentFilter = chip.dataset.filter;
+        renderTimeline();
+      });
+    });
+
+    document.getElementById('showMoedB').addEventListener('change', (e) => {
+      showMoedB = e.target.checked;
+      renderTimeline();
+    });
+
+    document.getElementById('exportAllIcsBtn').addEventListener('click', () => {
+      const moedAAndMain = EVENTS.filter(e => e.type === 'moed-a' || e.id === 'ethics-sim');
+      downloadIcs(moedAAndMain, 'לוח-מבחנים-סמסטר-א-תשפז.ics');
+    });
+
+    renderNextBanner();
+    renderTimeline();
+    renderCourses();
+  </script>
+</body>
+</html>
