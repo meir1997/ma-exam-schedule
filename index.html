@@ -519,6 +519,173 @@
 
     .notes-box li { margin-bottom: 5px; }
 
+    /* Study tracker */
+    .study-summary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .study-summary-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .study-summary-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+    }
+
+    .study-updated {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0f766e, #1d4ed8);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .study-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      gap: 14px;
+    }
+
+    .study-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .study-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .study-card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .study-card-sub {
+      font-size: 0.79rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .study-pct {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .unit-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .unit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.85rem;
+      padding: 6px 8px;
+      border-radius: 9px;
+      background: #f9fafc;
+      border: 1px solid #edf1f7;
+    }
+
+    .unit-item.status-done {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+
+    .unit-item.status-done .unit-title {
+      color: #166534;
+      text-decoration: line-through;
+    }
+
+    .unit-item.status-in_progress {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+
+    .unit-check {
+      margin-top: 2px;
+      width: 16px;
+      height: 16px;
+      accent-color: #15803d;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .unit-title {
+      flex: 1;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .unit-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pill-done { background: #dcfce7; color: #166534; }
+    .pill-prog { background: #dbeafe; color: #1d4ed8; }
+    .pill-todo { background: #eef2f6; color: #64748b; }
+
+    .study-reset-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .study-reset-btn:hover { color: var(--primary); border-color: var(--primary); }
+
     footer {
       margin-top: 26px;
       text-align: center;
@@ -605,7 +772,8 @@
     <section class="controls">
       <div class="tabs" role="tablist">
         <button class="tab-btn active" data-view="timeline" role="tab" aria-selected="true">ציר זמן כרונולוגי</button>
-        <button class="tab-btn" data-view="courses" role="tab" aria-selected="false">לפי קורס (כל 10 הקורסים)</button>
+        <button class="tab-btn" data-view="courses" role="tab" aria-selected="false">לפי קורס (10 קורסים)</button>
+        <button class="tab-btn" data-view="study" role="tab" aria-selected="false">מעקב לימודים</button>
       </div>
 
       <div class="filters" id="timelineFilters">
@@ -630,6 +798,22 @@
 
         <h2 class="section-heading">ב׳. קורסים ללא מבחן כתוב — עבודה סופית / סימולציה / עובר-נכשל (5 קורסים)</h2>
         <div class="courses-grid" id="nonExamCoursesGrid"></div>
+      </div>
+
+      <div id="studyView" class="hidden">
+        <div class="study-summary">
+          <div class="study-summary-top">
+            <div>
+              <div class="study-summary-title" id="studySummaryTitle">התקדמות לימוד כללית</div>
+              <div class="study-updated" id="studyUpdatedLabel">טוען נתוני מעקב...</div>
+            </div>
+            <button class="study-reset-btn" id="resetStudyLocalBtn" type="button">↻ סנכרן עם ההתקדמות העדכנית</button>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="overallProgressFill" style="width: 0%;"></div>
+          </div>
+        </div>
+        <div class="study-grid" id="studyGrid"></div>
       </div>
 
       <aside class="notes-box">
@@ -1217,9 +1401,119 @@
         const view = btn.dataset.view;
         document.getElementById('timelineView').classList.toggle('hidden', view !== 'timeline');
         document.getElementById('coursesView').classList.toggle('hidden', view !== 'courses');
+        document.getElementById('studyView').classList.toggle('hidden', view !== 'study');
         document.getElementById('timelineFilters').classList.toggle('hidden', view !== 'timeline');
+        if (view === 'study') location.hash = 'study';
+        else if (location.hash === '#study') history.replaceState(null, '', location.pathname);
       });
     });
+
+    // Study tracker (synced from study-progress.json + optional local overrides)
+    const STUDY_LOCAL_KEY = 'ma-rehab-study-overrides-v1';
+    let studyOverrides = {};
+    try { studyOverrides = JSON.parse(localStorage.getItem(STUDY_LOCAL_KEY) || '{}'); } catch {}
+    let studyData = null;
+
+    function getUnitStatus(unit) {
+      if (studyOverrides[unit.id]) return studyOverrides[unit.id];
+      return unit.status;
+    }
+
+    function renderStudyTracker() {
+      if (!studyData) return;
+      const grid = document.getElementById('studyGrid');
+      grid.innerHTML = '';
+
+      let totalUnits = 0;
+      let doneUnits = 0;
+      let inProgUnits = 0;
+
+      studyData.courses.forEach(course => {
+        const cTotal = course.units.length;
+        let cDone = 0;
+        let cProg = 0;
+        course.units.forEach(u => {
+          const st = getUnitStatus(u);
+          if (st === 'done') cDone++;
+          else if (st === 'in_progress') cProg++;
+        });
+        totalUnits += cTotal;
+        doneUnits += cDone;
+        inProgUnits += cProg;
+
+        const pct = cTotal ? Math.round((cDone / cTotal) * 100) : 0;
+        const dLeft = daysUntil(course.examDate);
+        const card = document.createElement('article');
+        card.className = 'study-card';
+
+        const unitsHtml = course.units.map(u => {
+          const st = getUnitStatus(u);
+          const pill = st === 'done'
+            ? '<span class="unit-pill pill-done">הושלם ✓</span>'
+            : (st === 'in_progress'
+              ? '<span class="unit-pill pill-prog">בתהליך</span>'
+              : '<span class="unit-pill pill-todo">טרם נלמד</span>');
+          return `
+            <li class="unit-item status-${st}">
+              <input class="unit-check" type="checkbox" data-uid="${u.id}" ${st === 'done' ? 'checked' : ''} aria-label="${u.title}" />
+              <span class="unit-title">${u.title}</span>
+              ${pill}
+            </li>
+          `;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="study-card-head">
+            <div>
+              <h3 class="study-card-title">${course.name}</h3>
+              <div class="study-card-sub">${course.examLabel} · ${formatCountdown(dLeft)}</div>
+            </div>
+            <div class="study-pct">${cDone}/${cTotal} (${pct}%)</div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: ${pct}%;"></div>
+          </div>
+          <ul class="unit-list">${unitsHtml}</ul>
+        `;
+
+        card.querySelectorAll('.unit-check').forEach(chk => {
+          chk.addEventListener('change', (e) => {
+            const uid = e.target.dataset.uid;
+            studyOverrides[uid] = e.target.checked ? 'done' : 'todo';
+            try { localStorage.setItem(STUDY_LOCAL_KEY, JSON.stringify(studyOverrides)); } catch {}
+            renderStudyTracker();
+          });
+        });
+
+        grid.appendChild(card);
+      });
+
+      const overallPct = totalUnits ? Math.round((doneUnits / totalUnits) * 100) : 0;
+      document.getElementById('studySummaryTitle').textContent =
+        `התקדמות כללית: ${doneUnits} מתוך ${totalUnits} יחידות הושלמו (${overallPct}%)${inProgUnits ? ` · ${inProgUnits} בתהליך` : ''}`;
+      document.getElementById('studyUpdatedLabel').textContent =
+        `עודכן לאחרונה מהשיחה: ${studyData.updatedAt}`;
+      document.getElementById('overallProgressFill').style.width = `${overallPct}%`;
+    }
+
+    document.getElementById('resetStudyLocalBtn').addEventListener('click', () => {
+      studyOverrides = {};
+      try { localStorage.removeItem(STUDY_LOCAL_KEY); } catch {}
+      renderStudyTracker();
+    });
+
+    fetch('./study-progress.json?v=' + Date.now())
+      .then(r => r.json())
+      .then(data => {
+        studyData = data;
+        renderStudyTracker();
+        if (location.hash === '#study') {
+          document.querySelector('[data-view="study"]').click();
+        }
+      })
+      .catch(() => {
+        document.getElementById('studyUpdatedLabel').textContent = 'לא ניתן לטעון את קובץ ההתקדמות.';
+      });
 
     // Filters
     document.querySelectorAll('.chip').forEach(chip => {
